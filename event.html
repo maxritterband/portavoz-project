@@ -216,7 +216,8 @@
 
     .subevent-card {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 340px 1fr;
+      align-items: stretch;
       background: var(--white);
       border-radius: 12px;
       box-shadow: var(--card-shadow);
@@ -226,17 +227,17 @@
     .subevent-card.no-poster { grid-template-columns: 1fr; }
 
     .subevent-poster {
-      background: var(--cream-dark);
       border-right: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: center;
+      line-height: 0;
     }
+    /* the flyer fills its column at full size and sets the card's height */
     .subevent-poster img {
       width: 100%; height: auto; display: block;
       cursor: zoom-in; transition: opacity 0.2s;
     }
     .subevent-poster img:hover { opacity: 0.88; }
 
-    .subevent-body { padding: 24px 28px 22px; display: flex; flex-direction: column; }
+    .subevent-body { padding: 22px 26px 20px; display: flex; flex-direction: column; }
 
     .subevent-when {
       font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
@@ -246,16 +247,16 @@
     .subevent-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(24px, 2.4vw, 30px); font-weight: 700;
-      color: var(--navy); line-height: 1.15; margin-bottom: 6px;
+      color: var(--navy); line-height: 1.15; margin-bottom: 4px;
     }
     .subevent-subtitle {
       font-family: 'Libre Baskerville', serif; font-style: italic;
-      font-size: 14px; color: var(--text-mid); line-height: 1.55;
-      margin-bottom: 16px;
+      font-size: 13.5px; color: var(--text-mid); line-height: 1.5;
+      margin-bottom: 14px;
     }
     .subevent-meta {
-      display: flex; flex-wrap: wrap; gap: 8px 24px;
-      padding: 12px 0; margin-bottom: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;
+      padding: 12px 0; margin-bottom: 14px;
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
     }
     .subevent-meta-item { display: flex; flex-direction: column; gap: 2px; }
@@ -268,8 +269,8 @@
       color: var(--text-dark);
     }
     .subevent-desc {
-      font-family: 'Libre Baskerville', serif; font-size: 14.5px;
-      color: var(--text-mid); line-height: 1.8; margin-bottom: 12px;
+      font-family: 'Libre Baskerville', serif; font-size: 13.5px;
+      color: var(--text-mid); line-height: 1.7; margin-bottom: 10px;
     }
     .subevent-note {
       font-family: 'Inter', sans-serif; font-size: 12px;
@@ -280,10 +281,10 @@
     .schedule-detail a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--border); }
     .schedule-detail a:hover { border-bottom-color: var(--navy); }
 
-    @media (max-width: 720px) {
+    @media (max-width: 980px) {
       .subevent-card { grid-template-columns: 1fr; }
       .subevent-poster { border-right: none; border-bottom: 1px solid var(--border); }
-      .subevent-poster img { max-width: 320px; margin: 0 auto; }
+      .subevent-poster img { max-width: 420px; margin: 0 auto; }
       .subevent-body { padding: 20px 20px 18px; }
       /* long button labels wrap instead of pushing the page sideways */
       .event-tickets .btn, .subevent-actions .btn { white-space: normal !important; text-align: center; max-width: 100%; }
