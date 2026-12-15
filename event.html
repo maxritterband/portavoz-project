@@ -432,25 +432,9 @@
   </footer>
 
   <script src="js/portavoz-data.js"></script>
+  <script src="js/events-data.js"></script>
   <script>
-    const SEED_EVENTS = [
-      {
-        id:          'entre-voces-y-escenas',
-        title:       'Theatre, Translation, and Global Exchange: A Multi-Day Learning Laboratory at UVA',
-        subtitle:    'A residency with Argentine playwright Rubén Mosquera · with Sol Leone and Milagros Mongia',
-        label:       'UVA Residency · April 6–12, 2026',
-        description: 'Join us for a multi-day residency with acclaimed Argentine playwright and theatre director Rubén Mosquera, hosted by the Department of Spanish, Italian & Portuguese at the University of Virginia. A leading figure in Argentina\'s independent theatre scene, Mosquera is known for socially engaged works that explore historical memory, civic responsibility, and the role of performance in times of political and cultural change. His theatre blends sharp social critique with innovative dramaturgy, positioning the stage as a space for dialogue, reflection, and collective meaning-making.\n\nStudents are invited to a series of events including an informal conversation with Mosquera and visiting actresses Sol Leone and Milagros Mongia at Casa Bolívar on Wednesday April 8th and a Spanish-language lecture on Theatre as Social Critique in Argentina on Thursday, April 9th.\n\nThe residency will culminate in free public performances of Entre Voces y Escenas, a new play written specifically for this residency, with UVA students working on its English translation. Performances will take place in the Caplin Theater, followed by a bilingual, student-moderated dialogue with the artists.',
-        startDate:   '2026-04-06',
-        endDate:     '2026-04-12',
-        posterURL:   'images/entre-voces-poster.jpg',
-        ticketLinks: [
-          { label: 'Reserve Tickets — Apr 10 · 7:00 PM', url: 'https://tickets.artsboxoffice.virginia.edu/11024/11025' },
-          { label: 'Reserve Tickets — Apr 11 · 2:00 PM', url: 'https://tickets.artsboxoffice.virginia.edu/11024/11026' },
-        ],
-        schedule:    'Mon Apr 6 · 1–2 PM|Conversaciones y Cafecito with Sol Leone & Milagros Mongia, hosted by Francis Whitfill — NCH 448||Wed Apr 8 · 4 PM|Cultural Conversation with Rubén Mosquera, Sol Leone & Milagros Mongia — Casa Bolívar||Thu Apr 9 · 5–6:30 PM|Lecture: "El Teatro como crítica social en Argentina" with Q&A — Clark Hall 108||Fri Apr 10 · 7–9 PM|World Premiere: "Entre voces y escenas" + Bilingual Q&A — Caplin Theater, Culbreth Hall||Sat Apr 11 · 2–4 PM|Performance: "Entre voces y escenas" + Bilingual Q&A — Caplin Theater, Culbreth Hall',
-        sponsors:    'GEO Fellowship|The Jefferson Trust|Dept. of Spanish, Italian & Portuguese|Sigma Delta Pi|Casa Bolívar|The Portavoz Project',
-      }
-    ];
+    const SEED_EVENTS = EVENTS; // all events live in js/events-data.js
 
     function isPast(event) {
       const dateStr = event.endDate || event.startDate;
@@ -581,81 +565,54 @@
         ${buildSponsors(event.sponsors)}`;
 
       initLightbox();
-      initArtists();
+      initArtists(event);
     }
 
-    const ARTISTS = {
-      griselda: {
-        name: 'Griselda Milagros Mongia',
-        role: 'Actress',
-        photo: 'images/griselda-milagros-mongia.jpg',
-        desc: `Griselda Milagros Mongia is 25 years old and holds a Bachelor's degree in Dramatic Arts from the University of El Salvador. She has been involved in theater since the age of 13 and has worked under the direction of Rubén Mosquera in plays such as "Amor y memoria," "Antonomía," and "Doña Petra parió en medio de la calle." She participated in the international festival "Brisk," toured northern Argentina and La Paz (Bolivia) with "The Spark," and has been active for years in the independent theater scene as both an actress and assistant director.`
-      },
-      ruben: {
-        name: 'Rubén Mosquera',
-        role: 'Playwright & Director',
-        photo: 'images/ruben-mosquera.jpg',
-        desc: `Rubén Mosquera is a playwright and director, working in the independent theater circuit of Argentina. In addition to authoring stage plays he contributes to set, light and sound design as well as executive production.\n\nEssentially self-taught, he deeply aligns with the ideas of Pedro Asquini and Juan Carlos Gené in their commitment to the relationship between theater, society, and the historical moment in which it develops. He considers theater a tool for social and political transformation.\n\nHis stage productions are austere, working with minimal budgets, yet without reducing high-level scenography or lighting possibilities—achieving this more through audience imagination.\n\nSince 2009, he has written and staged more than twenty plays in Buenos Aires, in what can be described as the "author's theater," creating independent works that uniquely express his citizen-of-the-21st-century-voice.\n\nAs the creator of his own theatrical universe, he applies—in each particular case—principles of architecture, visual arts, dance, music, literature, song, and other forms of expression to bring his vision to life. These disciplines serve as vehicles for what he wishes to express, while always maintaining connections to references grounded in the reality of the contemporary society in which he lives and develops his work.\n\nHe has staged works in several theaters throughout Buenos Aires and greater Argentina. Additionally, he has presented productions of his works and delivered lectures on his views about theater—particularly independent theater in Buenos Aires—at the following U.S. universities: University of Virginia (UVA), James Madison University (JMU) in Harrisonburg, University of Maryland (UMBC), Morgan State University (MSU), and Towson University in Baltimore.\n\nAmong his main works are: "Las putas de San Julián," "La bella en su jaula," "Amor y memoria," "La sutil debilidad del rey," "Moldeada a imagen y semejanza," "La sombra tras la sonrisa," "Antonomía," and "Doña Petra parió en medio de la calle," among others.`
-      },
-      sol: {
-        name: 'Sol Leone Martens',
-        role: 'Actress',
-        photo: 'images/sol-leone-martens.jpg',
-        desc: `Sol Leone Martens is a 23-year-old actress with a Bachelor's degree in Performing Arts from the Argentine University of Enterprise. With more than five years of experience in theater, she has participated in several productions alongside Rubén Mosquera, including "La guerra de las cuatro batallas," "La bella en su jaula," and "Cartas a ninguna parte." She also took part in a university-level professional production of "La Dama Boba." In addition, she is trained in dance and singing.`
-      }
-    };
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
 
-    function initArtists() {
-      // Inject artists HTML before sponsors (inside event-main)
+    // Featured artists come from each event's `artists` list in js/events-data.js
+    function initArtists(event) {
       const inner = document.getElementById('featuredArtistsInner');
-      if (!inner) return;
+      const artists = (event && event.artists) || [];
+      if (!inner || !artists.length) return;
+
+      const cards = artists.map((a, i) => `
+            <div class="artist-card" data-artist-index="${i}">
+              ${a.photo ? `<img src="${a.photo}" alt="${escapeHTML(a.name)}" />` : ''}
+              <div class="artist-banner">
+                <div class="artist-name">${escapeHTML(a.name)}</div>
+                ${a.role ? `<div class="artist-role">${escapeHTML(a.role)}</div>` : ''}
+                ${a.bio ? `<div class="artist-cta">Click to read more about ${escapeHTML(a.name)} <span class="cta-arrow">→</span></div>` : ''}
+              </div>
+            </div>`).join('');
+
       inner.innerHTML = `
         <div class="artists-section">
-          <h2>Featured Artists</h2>
-          <div class="artists-grid">
-            <div class="artist-card" data-artist="ruben">
-              <img src="images/ruben-mosquera.jpg" alt="Rubén Mosquera" />
-              <div class="artist-banner">
-                <div class="artist-name">Rubén Mosquera</div>
-                <div class="artist-role">Playwright &amp; Director</div>
-                <div class="artist-cta">Click to read more about Rubén Mosquera <span class="cta-arrow">→</span></div>
-              </div>
-            </div>
-            <div class="artist-card" data-artist="griselda">
-              <img src="images/griselda-milagros-mongia.jpg" alt="Griselda Milagros Mongia" />
-              <div class="artist-banner">
-                <div class="artist-name">Griselda Milagros Mongia</div>
-                <div class="artist-role">Actress</div>
-                <div class="artist-cta">Click to read more about Griselda Milagros Mongia <span class="cta-arrow">→</span></div>
-              </div>
-            </div>
-            <div class="artist-card" data-artist="sol">
-              <img src="images/sol-leone-martens.jpg" alt="Sol Leone Martens" />
-              <div class="artist-banner">
-                <div class="artist-name">Sol Leone Martens</div>
-                <div class="artist-role">Actress</div>
-                <div class="artist-cta">Click to read more about Sol Leone Martens <span class="cta-arrow">→</span></div>
-              </div>
-            </div>
+          <h2>${escapeHTML(event.artistsHeading || 'Featured Artists')}</h2>
+          <div class="artists-grid">${cards}
           </div>
         </div>`;
 
       const lb     = document.getElementById('artistLightbox');
       const lbCard = document.getElementById('artistLightboxCard');
+      const photo  = document.getElementById('albPhoto');
 
       document.querySelectorAll('.artist-card').forEach(card => {
         card.addEventListener('click', () => {
-          const a = ARTISTS[card.dataset.artist];
-          if (!a) return;
+          const a = artists[Number(card.dataset.artistIndex)];
+          if (!a || !a.bio) return;
 
-          document.getElementById('albPhoto').src = a.photo;
-          document.getElementById('albPhoto').alt = a.name;
+          photo.style.display = a.photo ? '' : 'none';
+          photo.src = a.photo || '';
+          photo.alt = a.name;
           document.getElementById('albName').textContent = a.name;
-          document.getElementById('albRole').textContent = a.role;
+          document.getElementById('albRole').textContent = a.role || '';
 
           // Render paragraphs for multi-paragraph bios
           document.getElementById('albDesc').innerHTML =
-            a.desc.split('\n\n').map(p => `<p style="margin-bottom:14px">${p.trim()}</p>`).join('');
+            a.bio.split('\n\n').map(p => `<p style="margin-bottom:14px">${escapeHTML(p.trim())}</p>`).join('');
 
           // Re-trigger animation
           lbCard.style.animation = 'none';
@@ -711,5 +668,4 @@
     })();
   </script>
 </body>
-</html>
 </html>
