@@ -198,6 +198,97 @@
       text-align: center;
     }
 
+    /* RESIDENCY / SUB-EVENTS */
+    .subevents-section {
+      margin-top: 16px;
+      padding-bottom: 40px;
+    }
+    .subevents-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 700; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .subevents-intro {
+      font-family: 'Libre Baskerville', serif; font-style: italic;
+      font-size: 14px; color: var(--text-mid); margin-bottom: 28px;
+    }
+    .subevents-list { display: flex; flex-direction: column; gap: 24px; }
+
+    .subevent-card {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      scroll-margin-top: 90px;
+    }
+    .subevent-card.no-poster { grid-template-columns: 1fr; }
+
+    .subevent-poster {
+      background: var(--cream-dark);
+      border-right: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: center;
+    }
+    .subevent-poster img {
+      width: 100%; height: auto; display: block;
+      cursor: zoom-in; transition: opacity 0.2s;
+    }
+    .subevent-poster img:hover { opacity: 0.88; }
+
+    .subevent-body { padding: 24px 28px 22px; display: flex; flex-direction: column; }
+
+    .subevent-when {
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 8px;
+    }
+    .subevent-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 2.4vw, 30px); font-weight: 700;
+      color: var(--navy); line-height: 1.15; margin-bottom: 6px;
+    }
+    .subevent-subtitle {
+      font-family: 'Libre Baskerville', serif; font-style: italic;
+      font-size: 14px; color: var(--text-mid); line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .subevent-meta {
+      display: flex; flex-wrap: wrap; gap: 8px 24px;
+      padding: 12px 0; margin-bottom: 16px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .subevent-meta-item { display: flex; flex-direction: column; gap: 2px; }
+    .subevent-meta-label {
+      font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light);
+    }
+    .subevent-meta-value {
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+      color: var(--text-dark);
+    }
+    .subevent-desc {
+      font-family: 'Libre Baskerville', serif; font-size: 14.5px;
+      color: var(--text-mid); line-height: 1.8; margin-bottom: 12px;
+    }
+    .subevent-note {
+      font-family: 'Inter', sans-serif; font-size: 12px;
+      color: var(--text-light); margin-bottom: 12px;
+    }
+    .subevent-actions { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .schedule-detail a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .schedule-detail a:hover { border-bottom-color: var(--navy); }
+
+    @media (max-width: 720px) {
+      .subevent-card { grid-template-columns: 1fr; }
+      .subevent-poster { border-right: none; border-bottom: 1px solid var(--border); }
+      .subevent-poster img { max-width: 320px; margin: 0 auto; }
+      .subevent-body { padding: 20px 20px 18px; }
+      /* long button labels wrap instead of pushing the page sideways */
+      .event-tickets .btn, .subevent-actions .btn { white-space: normal !important; text-align: center; max-width: 100%; }
+    }
+
     /* FEATURED ARTISTS */
     .artists-section {
       margin-top: 16px;
@@ -470,6 +561,55 @@
       return `<p class="event-schedule-title">Schedule of Events</p>${rows}`;
     }
 
+    // Schedule rows built from an event's subEvents (used when `schedule` is empty)
+    function buildScheduleFromSubEvents(subs) {
+      if (!subs || !subs.length) return '';
+      const rows = subs.map(s => `<div class="event-schedule-item">
+          <span class="schedule-date">${s.scheduleDate || s.date || ''}</span>
+          <span class="schedule-detail"><a href="#${s.id}">${s.title}</a>${s.location ? ` — ${s.location}` : ''}</span>
+        </div>`).join('');
+      return `<p class="event-schedule-title">Schedule of Events</p>${rows}`;
+    }
+
+    // Full cards for each event within a residency (event.subEvents)
+    function buildSubEvents(event) {
+      const subs = event.subEvents || [];
+      if (!subs.length) return '';
+      const past = isPast(event);
+      const cards = subs.map(s => {
+        const meta = [
+          s.date     ? ['Date', s.date] : null,
+          s.time     ? ['Time', s.time] : null,
+          s.location ? ['Location', s.location] : null,
+          s.format   ? ['Format', s.format] : null,
+        ].filter(Boolean).map(([l, v]) => `<div class="subevent-meta-item">
+              <span class="subevent-meta-label">${l}</span>
+              <span class="subevent-meta-value">${v}</span>
+            </div>`).join('');
+        const desc = (s.description || '').split('\n\n').filter(Boolean)
+          .map(p => `<p class="subevent-desc">${p.trim()}</p>`).join('');
+        const links = past ? '' : (s.links || []).map(l =>
+          `<a href="${l.url}" target="_blank" rel="noopener" class="btn btn-primary" style="white-space:nowrap;">${l.label}</a>`).join('');
+        return `<article class="subevent-card${s.posterURL ? '' : ' no-poster'}" id="${s.id}">
+          ${s.posterURL ? `<div class="subevent-poster"><img class="zoomable" src="${s.posterURL}" alt="${s.title} flyer" loading="lazy" /></div>` : ''}
+          <div class="subevent-body">
+            ${s.kicker ? `<p class="subevent-when">${s.kicker}</p>` : ''}
+            <h3 class="subevent-title">${s.title}</h3>
+            ${s.subtitle ? `<p class="subevent-subtitle">${s.subtitle}</p>` : ''}
+            <div class="subevent-meta">${meta}</div>
+            ${desc}
+            ${s.note ? `<p class="subevent-note">${s.note}</p>` : ''}
+            ${links ? `<div class="subevent-actions">${links}</div>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+      return `<section class="subevents-section">
+          <h2>${event.subEventsHeading || 'Residency Events'}</h2>
+          ${event.subEventsIntro ? `<p class="subevents-intro">${event.subEventsIntro}</p>` : ''}
+          <div class="subevents-list">${cards}</div>
+        </section>`;
+    }
+
     function buildSponsors(str) {
       if (!str) return '';
       const names = str.split('|').map(s => s.trim()).filter(Boolean);
@@ -527,14 +667,14 @@
 
             ${event.description ? event.description.split('\n\n').map(p => `<p class="event-description">${p.trim()}</p>`).join('') : ''}
 
-            ${buildSchedule(event.schedule)}
+            ${event.schedule ? buildSchedule(event.schedule) : buildScheduleFromSubEvents(event.subEvents)}
           </div>
 
           <aside class="event-sidebar">
             ${event.posterURL ? `
               <div class="sidebar-card sidebar-poster-card">
                 <div class="sidebar-poster">
-                  <img src="${event.posterURL}" alt="${event.title} poster" id="posterThumb" />
+                  <img src="${event.posterURL}" alt="${event.title} poster" id="posterThumb" class="zoomable" />
                 </div>
               </div>` : ''}
 
@@ -546,6 +686,10 @@
                 ${dateStr ? `<div class="sidebar-field">
                   <p class="sidebar-field-label">Date</p>
                   <p class="sidebar-field-value">${dateStr}</p>
+                </div>` : ''}
+                ${event.location ? `<div class="sidebar-field">
+                  <p class="sidebar-field-label">Location</p>
+                  <p class="sidebar-field-value">${event.location}</p>
                 </div>` : ''}
                 ${event.label ? `<div class="sidebar-field">
                   <p class="sidebar-field-label">Type</p>
@@ -561,6 +705,7 @@
 
         </div>
 
+        ${buildSubEvents(event)}
         <div id="featuredArtistsInner"></div>
         ${buildSponsors(event.sponsors)}`;
 
@@ -629,14 +774,19 @@
     }
 
     function initLightbox() {
-      const thumb = document.getElementById('posterThumb');
       const lb    = document.getElementById('posterLightbox');
       const lbImg = document.getElementById('lightboxImg');
       const close = document.getElementById('lightboxClose');
-      if (!thumb || !lb) return;
+      if (!lb) return;
 
-      lbImg.src = thumb.src;
-      thumb.addEventListener('click', () => lb.classList.add('open'));
+      // Any image with class "zoomable" (main poster + residency flyers) opens full size
+      document.querySelectorAll('img.zoomable').forEach(img => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+        });
+      });
       close.addEventListener('click', (e) => { e.stopPropagation(); lb.classList.remove('open'); });
       lb.addEventListener('click', () => lb.classList.remove('open'));
       lbImg.addEventListener('click', (e) => e.stopPropagation());

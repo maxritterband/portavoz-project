@@ -23,12 +23,113 @@
  *   artists     [{ name, role, photo, bio }] — shown as "Featured Artists" cards;
  *               leave as [] to hide the section. Separate bio paragraphs with \n\n.
  *   artistsHeading  optional heading for that section (default 'Featured Artists')
+ *   location    shown in the sidebar "Event Details" card (optional)
+ *   subEvents   for residencies with several events: a list of
+ *               { id, kicker, scheduleDate, title, subtitle, date, time, location,
+ *                 format, note, posterURL, description, links:[{label,url}] }
+ *               Each becomes a card with its own flyer. If `schedule` is empty,
+ *               the Schedule of Events is built from these automatically.
  *
  * Events move from "Upcoming" to "Past" automatically after their endDate.
  * ─────────────────────────────────────────────────────────────
  */
 
 const EVENTS = [
+
+  {
+    id:          'tiny-fictions-vast-worlds',
+    title:       'Tiny Fictions, Vast Worlds: Ana María Shua at UVA',
+    subtitle:    'A residency with Argentine writer Ana María Shua · 2027 Rea Visiting Writer & 2027 Gerszten Family Visiting Professor',
+    label:       'UVA Residency · March 15–19, 2027',
+    location:    'University of Virginia, Charlottesville',
+    description: `Join acclaimed Argentine writer and “Queen of the micro-short story” Ana María Shua for a residency at the University of Virginia exploring the vast imaginative possibilities of tiny literary forms. Moving between the familiar and the fantastic, the humorous and the unsettling, Shua's fiction transforms everyday realities, reinvents inherited stories, and invites readers into unexpected literary worlds.\n\nOver the week, Shua will give readings and conversations in Spanish and English on literature, medicine and the human body; on Jewish identity, memory and belonging in Latin America; and on desire, the body and the literary imagination. She will also lead a hands-on creative writing workshop on the art of microfiction.\n\nThe residency culminates on Thursday, March 18 with a bilingual literary reading and conversation in Newcomb Hall's Commonwealth Room. Shua will read selections from her work in Spanish, accompanied by English translations read by Erica Cobb and Kylie Holzman, followed by a conversation about literary creation, imagination and translation, and audience questions. Free and open to the public.`,
+    startDate:   '2027-03-15',
+    endDate:     '2027-03-19',
+    posterURL:   'images/shua-tiny-fictions-poster.jpg',
+    ticketLinks: [
+      { label: 'Reserve a Spot — Writing Workshop, Mar 17', url: 'https://forms.cloud.microsoft/r/XtL5nXYyJ2' },
+    ],
+    // Schedule is built automatically from subEvents below
+    schedule:    '',
+    subEventsHeading: 'Residency Events',
+    subEventsIntro:   'Five encounters with Ana María Shua across the week. Click any flyer to view it full size.',
+    subEvents: [
+      {
+        id:           'anatomias-del-caos',
+        kicker:       'Mon · March 15',
+        scheduleDate: 'Mon Mar 15 · 4:30 PM',
+        title:        'Anatomías del caos',
+        subtitle:     'Literature, Medicine & the Human Body',
+        date:         'Monday, March 15, 2027',
+        time:         '4:30 PM',
+        location:     'Wilson Hall 402',
+        format:       'Public reading & conversation in Spanish',
+        posterURL:    'images/shua-anatomias-del-caos-poster.jpg',
+        description:  'Shua explores her own fascination with the human body and literature’s enduring preoccupation with illness and medicine. Drawing on her work and the wider literary tradition, she considers how humor, fantasy and the absurd allow us to imagine the body’s vulnerabilities, transformations and mysteries, opening up unexpected ways of understanding embodied existence.',
+      },
+      {
+        id:           'jewish-worlds-latin-american-stories',
+        kicker:       'Tue · March 16',
+        scheduleDate: 'Tue Mar 16 · 1–2:30 PM',
+        title:        'Jewish Worlds, Latin American Stories',
+        subtitle:     'Literature, Memory & Identity',
+        date:         'Tuesday, March 16, 2027',
+        time:         '1:00–2:30 PM',
+        location:     'Gibson Hall 341',
+        format:       'Reading, conversation & luncheon in English',
+        note:         'Hosted with Jewish Studies.',
+        posterURL:    '',
+        description:  'Drawing on <em>Daughter</em> and selected microfictions from <em>Botánica del caos</em>, Shua will be invited to discuss Jewish identity in Argentina and Latin America, diaspora, family, cultural memory and belonging. The conversation may explore Jewish humor and the freedom fiction offers to reinvent inherited biblical stories, legends and religious traditions.',
+      },
+      {
+        id:           'anatomies-of-desire',
+        kicker:       'Wed · March 17',
+        scheduleDate: 'Wed Mar 17 · 2–3 PM',
+        title:        'Anatomies of Desire',
+        subtitle:     'The Body, Sexuality & the Literary Imagination',
+        date:         'Wednesday, March 17, 2027',
+        time:         '2:00–3:00 PM',
+        location:     'Latinx Student Center',
+        format:       'Reading & conversation in English',
+        note:         'In collaboration with SPTR 2500: Sinners, Saints, & Sex and Women, Gender & Sexuality.',
+        posterURL:    'images/shua-anatomies-of-desire-poster.jpg',
+        description:  'Through selected microfictions, the encounter will explore how literature enables us to imagine, experience and question love, desire, the body, sin and the sacred. Humor, fantasy and the absurd offer ways of exploring sexuality and embodiment. Students will participate through their own readings, observations and questions.',
+      },
+      {
+        id:           'el-arte-de-la-microficcion',
+        kicker:       'Wed · March 17 · Workshop',
+        scheduleDate: 'Wed Mar 17 · 4–6 PM',
+        title:        'El arte de la microficción',
+        subtitle:     'The Art of Microfiction: Small Stories, Infinite Possibilities · Pequeñas historias, infinitas posibilidades',
+        date:         'Wednesday, March 17, 2027',
+        time:         '4:00–6:00 PM',
+        location:     'Latinx Student Center',
+        format:       'Creative writing workshop in Spanish',
+        note:         'In collaboration with Sigma Delta Pi and Casa Bolívar. Space is limited — please reserve your spot.',
+        posterURL:    'images/shua-microficcion-workshop-poster.jpg',
+        description:  'A participatory workshop on the imaginative possibilities of microfiction. Through examples and brief writing experiments, participants will explore compression, surprise, unexpected perspectives and the transformation of everyday reality.',
+        links: [
+          { label: '¡Reserva tu plaza! · Reserve a Spot', url: 'https://forms.cloud.microsoft/r/XtL5nXYyJ2' },
+        ],
+      },
+      {
+        id:           'tiny-fictions-rea-reading',
+        kicker:       'Thu · March 18 · Rea Visiting Writer Reading',
+        scheduleDate: 'Thu Mar 18 · 6:30 PM',
+        title:        'Tiny Fictions, Vast Worlds',
+        subtitle:     'Humor, Fantasy & the Literary Imagination',
+        date:         'Thursday, March 18, 2027',
+        time:         '6:30 PM',
+        location:     'Newcomb Hall — Commonwealth Room',
+        format:       'Bilingual literary reading & conversation',
+        note:         'Free and open to the public.',
+        posterURL:    'images/shua-rea-reading-poster.jpg',
+        description:  'Join acclaimed Argentine writer Ana María Shua for an evening exploring the vast imaginative possibilities of tiny literary forms. Moving between the familiar and the fantastic, the humorous and the unsettling, Shua’s fiction transforms everyday realities, reinvents inherited stories, and invites readers into unexpected literary worlds.\n\nShua will read selections from her work in Spanish, accompanied by English translations read by Erica Cobb and Kylie Holzman. The evening will include a conversation about literary creation, imagination and translation, followed by audience questions.',
+      },
+    ],
+    sponsors:    'Rea Visiting Writer Series|Gerszten Family Visiting Professorship|Dept. of Spanish, Italian & Portuguese|UVA College of Arts & Sciences|Jewish Studies|Women, Gender & Sexuality|Sigma Delta Pi|Casa Bolívar|The Portavoz Project',
+    artists: [],
+  },
 
   {
     id:          'entre-voces-y-escenas',
