@@ -59,6 +59,7 @@
       margin: 32px 0;
     }
 
+    .event-description a { color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
     .event-description {
       font-family: 'Libre Baskerville', serif; font-size: 16px;
       color: var(--text-mid); line-height: 1.85;
@@ -691,6 +692,10 @@
                 ${event.location ? `<div class="sidebar-field">
                   <p class="sidebar-field-label">Location</p>
                   <p class="sidebar-field-value">${event.location}</p>
+                </div>` : ''}
+                ${event.contact ? `<div class="sidebar-field">
+                  <p class="sidebar-field-label">Contact</p>
+                  <p class="sidebar-field-value"><a href="mailto:${event.contact}" style="color:var(--blue);text-decoration:none;">${event.contact}</a></p>
                 </div>` : ''}
                 ${event.label ? `<div class="sidebar-field">
                   <p class="sidebar-field-label">Type</p>

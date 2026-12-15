@@ -23,6 +23,7 @@
  *   artists     [{ name, role, photo, bio }] — shown as "Featured Artists" cards;
  *               leave as [] to hide the section. Separate bio paragraphs with \n\n.
  *   artistsHeading  optional heading for that section (default 'Featured Artists')
+ *   contact     email shown in the sidebar "Event Details" card (optional)
  *   location    shown in the sidebar "Event Details" card (optional)
  *   subEvents   for residencies with several events: a list of
  *               { id, kicker, scheduleDate, title, subtitle, date, time, location,
@@ -42,7 +43,8 @@ const EVENTS = [
     subtitle:    'A residency with Argentine writer Ana María Shua · 2027 Rea Visiting Writer & 2027 Gerszten Family Visiting Professor',
     label:       'UVA Residency · March 15–19, 2027',
     location:    'University of Virginia, Charlottesville',
-    description: `Join acclaimed Argentine writer and “Queen of the micro-short story” Ana María Shua for a residency at the University of Virginia exploring the vast imaginative possibilities of tiny literary forms. Moving between the familiar and the fantastic, the humorous and the unsettling, Shua's fiction transforms everyday realities, reinvents inherited stories, and invites readers into unexpected literary worlds.\n\nOver the week, Shua will give readings and conversations in Spanish and English on literature, medicine and the human body; on Jewish identity, memory and belonging in Latin America; and on desire, the body and the literary imagination. She will also lead a hands-on creative writing workshop on the art of microfiction.\n\nThe residency culminates on Thursday, March 18 with a bilingual literary reading and conversation in Newcomb Hall's Commonwealth Room. Shua will read selections from her work in Spanish, accompanied by English translations read by Erica Cobb and Kylie Holzman, followed by a conversation about literary creation, imagination and translation, and audience questions. Free and open to the public.`,
+    description: `Join us at the University of Virginia from March 15–19, 2027, for <em>Tiny Fictions, Vast Worlds</em>, a literary residency featuring acclaimed Argentine writer Ana María Shua, internationally renowned for her mastery of microfiction. Through public readings, conversations, creative writing workshops and classroom encounters, Shua will explore the extraordinary imaginative possibilities of literature, from the mysteries of the human body and the complexities of desire to questions of cultural identity, memory and belonging. Explore the events and accompanying materials below.\n\nThe residency culminates on Thursday, March 18 with a bilingual literary reading and conversation in Newcomb Hall's Commonwealth Room, with English translations read by Erica Cobb and Kylie Holzman. Free and open to the public.\n\nFor further information, contact <a href="mailto:Kika@portavozproject.com">Kika@portavozproject.com</a>.`,
+    contact:     'Kika@portavozproject.com',
     startDate:   '2027-03-15',
     endDate:     '2027-03-19',
     posterURL:   'images/shua-tiny-fictions-poster.jpg',
