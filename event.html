@@ -111,6 +111,11 @@
       color: var(--text-mid); line-height: 1.9;
     }
 
+    .event-organizer {
+      font-family: 'Libre Baskerville', serif; font-style: italic;
+      font-size: 14px; color: var(--navy); margin-top: 16px;
+    }
+
     /* ── SIDEBAR ── */
     .event-sidebar { position: sticky; top: 88px; }
 
@@ -612,13 +617,13 @@
         </section>`;
     }
 
-    function buildSponsors(str) {
-      if (!str) return '';
-      const names = str.split('|').map(s => s.trim()).filter(Boolean);
-      if (!names.length) return '';
+    function buildSponsors(str, organizedBy) {
+      const names = (str || '').split('|').map(s => s.trim()).filter(Boolean);
+      if (!names.length && !organizedBy) return '';
       return `<div class="event-sponsors">
-        <p class="event-sponsors-label">Presented with support from</p>
-        <p class="event-sponsors-list">${names.join(' · ')}</p>
+        ${names.length ? `<p class="event-sponsors-label">Presented with support from</p>
+        <p class="event-sponsors-list">${names.join(' · ')}</p>` : ''}
+        ${organizedBy ? `<p class="event-organizer">${organizedBy}</p>` : ''}
       </div>`;
     }
 
@@ -713,7 +718,7 @@
 
         ${buildSubEvents(event)}
         <div id="featuredArtistsInner"></div>
-        ${buildSponsors(event.sponsors)}`;
+        ${buildSponsors(event.sponsors, event.organizedBy)}`;
 
       initLightbox();
       initArtists(event);

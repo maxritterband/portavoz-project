@@ -23,6 +23,7 @@
  *   artists     [{ name, role, photo, bio }] — shown as "Featured Artists" cards;
  *               leave as [] to hide the section. Separate bio paragraphs with \n\n.
  *   artistsHeading  optional heading for that section (default 'Featured Artists')
+ *   organizedBy line shown at the very bottom, e.g. 'Residency organized by …' (optional)
  *   contact     email shown in the sidebar "Event Details" card (optional)
  *   location    shown in the sidebar "Event Details" card (optional)
  *   subEvents   for residencies with several events: a list of
@@ -79,8 +80,8 @@ const EVENTS = [
         time:         '1:00–2:30 PM',
         location:     'Gibson Hall 341',
         format:       'Reading, conversation & luncheon in English',
-        note:         'Hosted with Jewish Studies.',
-        posterURL:    '',
+        note:         'In collaboration with Jewish Studies and the Dept. of Spanish, Italian & Portuguese.',
+        posterURL:    'images/shua-jewish-worlds-poster.jpg',
         description:  'Drawing on <em>Daughter</em> and selected microfictions from <em>Botánica del caos</em>, Shua will be invited to discuss Jewish identity in Argentina and Latin America, diaspora, family, cultural memory and belonging. The conversation may explore Jewish humor and the freedom fiction offers to reinvent inherited biblical stories, legends and religious traditions.',
       },
       {
@@ -129,7 +130,8 @@ const EVENTS = [
         description:  'Join acclaimed Argentine writer Ana María Shua for an evening exploring the vast imaginative possibilities of tiny literary forms. Moving between the familiar and the fantastic, the humorous and the unsettling, Shua’s fiction transforms everyday realities, reinvents inherited stories, and invites readers into unexpected literary worlds.\n\nShua will read selections from her work in Spanish, accompanied by English translations read by Erica Cobb and Kylie Holzman. The evening will include a conversation about literary creation, imagination and translation, followed by audience questions.',
       },
     ],
-    sponsors:    'Rea Visiting Writer Series|Gerszten Family Visiting Professorship|Dept. of Spanish, Italian & Portuguese|UVA College of Arts & Sciences|Jewish Studies|Women, Gender & Sexuality|Sigma Delta Pi|Casa Bolívar|The Portavoz Project',
+    sponsors:    'Rea Visiting Writer Series|Gerszten Family Visiting Professorship|Dept. of Spanish, Italian & Portuguese|UVA College of Arts & Sciences|Creative Writing|Jewish Studies|Women, Gender & Sexuality|Sigma Delta Pi|Casa Bolívar|The Portavoz Project',
+    organizedBy: 'Residency organized by Erica Cobb',
     artists: [],
   },
 
