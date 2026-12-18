@@ -268,7 +268,7 @@
             <div class="contact-icon">✉️</div>
             <div>
               <p class="contact-item-label">Email</p>
-              <p class="contact-item-value"><a href="mailto:ecc2u@virginia.edu">ecc2u@virginia.edu</a></p>
+              <p class="contact-item-value"><a href="mailto:kika@portavozproject.com">kika@portavozproject.com</a></p>
             </div>
           </div>
 
@@ -276,7 +276,7 @@
             <div class="contact-icon">🌐</div>
             <div>
               <p class="contact-item-label">Partner Initiative</p>
-              <p class="contact-item-value"><a href="https://www.outofthewings.org" target="_blank" rel="noopener">Out of the Wings</a> — London-based theatre-in-translation</p>
+              <p class="contact-item-value"><a href="https://www.ootwfestival.com/" target="_blank" rel="noopener">Out of the Wings</a> — London-based theatre-in-translation</p>
             </div>
           </div>
         </div>
@@ -284,7 +284,13 @@
         <!-- FORM -->
         <div class="contact-form-wrap">
           <h2>Send a Message</h2>
-          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <p class="form-note" id="formThanks" style="display:none;margin-bottom:18px;font-size:15px;color:var(--navy);">Thank you, your message has been sent. We'll be in touch soon.</p>
+          <!-- Messages are forwarded by FormSubmit (formsubmit.co) to the address below -->
+          <form action="https://formsubmit.co/kika@portavozproject.com" method="POST">
+            <input type="hidden" name="_subject" value="New message from the Portavoz Project website" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value="https://portavozproject.com/contact?sent=1" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
             <div class="form-group">
               <label class="form-label" for="name">Name</label>
               <input class="form-input" type="text" id="name" name="name" placeholder="Your full name" required />
@@ -321,6 +327,13 @@
     <p>© 2026 The Portavoz Project · Website designed by Max Ritterband</p>
   </footer>
 
+  <script>
+    // Show a thank-you note after the form sends visitors back here
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+      var t = document.getElementById('formThanks');
+      if (t) t.style.display = 'block';
+    }
+  </script>
   <script>
     (function() {
       var btn = document.getElementById('navHamburger');
