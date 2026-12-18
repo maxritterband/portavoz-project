@@ -284,13 +284,7 @@
         <!-- FORM -->
         <div class="contact-form-wrap">
           <h2>Send a Message</h2>
-          <p class="form-note" id="formThanks" style="display:none;margin-bottom:18px;font-size:15px;color:var(--navy);">Thank you, your message has been sent. We'll be in touch soon.</p>
-          <!-- Messages are forwarded by FormSubmit (formsubmit.co) to the address below -->
-          <form action="https://formsubmit.co/kika@portavozproject.com" method="POST">
-            <input type="hidden" name="_subject" value="New message from the Portavoz Project website" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://portavozproject.com/contact?sent=1" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <form id="contactForm" action="mailto:kika@portavozproject.com" method="GET">
             <div class="form-group">
               <label class="form-label" for="name">Name</label>
               <input class="form-input" type="text" id="name" name="name" placeholder="Your full name" required />
@@ -315,7 +309,7 @@
               <textarea class="form-textarea" id="message" name="message" placeholder="Tell us about yourself or what you're looking for…" required></textarea>
             </div>
             <button type="submit" class="form-submit">Send Message →</button>
-            <p class="form-note">We aim to respond within 3–5 business days.</p>
+            <p class="form-note">This opens your email app with your message ready to send. If nothing opens, email us directly at <a href="mailto:kika@portavozproject.com" style="color:var(--blue);text-decoration:none;">kika@portavozproject.com</a>.<br>We aim to respond within 3–5 business days.</p>
           </form>
         </div>
 
@@ -328,11 +322,23 @@
   </footer>
 
   <script>
-    // Show a thank-you note after the form sends visitors back here
-    if (new URLSearchParams(location.search).get('sent') === '1') {
-      var t = document.getElementById('formThanks');
-      if (t) t.style.display = 'block';
-    }
+    // "Send Message" opens the visitor's email app with everything filled in
+    (function () {
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name    = form.querySelector('#name').value.trim();
+        var email   = form.querySelector('#email').value.trim();
+        var topic   = form.querySelector('#subject').value;
+        var message = form.querySelector('#message').value.trim();
+        var subject = (topic ? topic : 'Message') + ' — from ' + name;
+        var body    = message + '\n\n—\n' + name + '\n' + email;
+        window.location.href = 'mailto:kika@portavozproject.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      });
+    })();
   </script>
   <script>
     (function() {
